@@ -1,6 +1,6 @@
 # UMBB Orientation Portal — Full-Django Microservices Pipeline (WAMS 2026)
 
-Architecture microservices **100 % Django** (Backend + Frontend) conforme à l'ensemble des exigences du cahier des charges **WAMS (ING4-GL, Semestre 7)** :
+Architecture microservices **100 % Django** (Backend + Frontend) ING4-GL, S7:
 
 | Exigence WAMS | Composant Implémenté (Full Django) | Port / Accès |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Accès unifié via **Traefik** :
 - **Portail Étudiant (Django UI) :** `http://localhost/index.html`
 - **Carte des Campus :** `http://localhost/campus.html`
 - **FAQ & Assistant Chatbot :** `http://localhost/faq.html`
-- **Console Admin (CRUD + Création d'admins) :** `http://localhost/admin.html` (`admin` / `Strong#UMBB#2026$Secret!`)
+- **Console Admin (CRUD + Création d'admins) :** `http://localhost/admin.html` 
 - **Documentation Swagger API :** `http://localhost/api/docs/`
 - **Consul Service Registry :** `http://localhost:8500`
 - **Traefik Dashboard :** `http://localhost:8081`
@@ -31,4 +31,4 @@ Accès unifié via **Traefik** :
 ## Démarrage rapide sous Windows (Sans Docker — 100 % Django)
 
 1. Double-cliquez sur **`1-INSTALL-windows.bat`**
-2. Double-cliquez sur **`2-START-windows.bat`** (démarre `django-auth` sur `:4001`, `django-api` sur `:4000`, et `ui-service` Django sur `:8080`).
+2. Double-cliquez sur **`2-START-windows.bat`** 
