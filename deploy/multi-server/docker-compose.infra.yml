@@ -1,0 +1,28 @@
+# SERVER 1 (${SERVER_INFRA_IP}): Broker (RabbitMQ) + Service Registry (Consul) + Reverse Proxy (Traefik)
+services:
+  consul:
+    image: hashicorp/consul:1.19
+    command: agent -server -ui -node=umbb-consul-1 -bootstrap-expect=1 -client=0.0.0.0
+    ports:
+      - "8500:8500"
+      - "8600:8600/udp"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  traefik:
+    image: traefik:v3.1
+    ports:
+      - "80:80"
+      - "8081:8080"
+    command:
+      - "--api.dashboard=true"
+      - "--api.insecure=true"
+      - "--entrypoints.web.address=:80"
+      - "--providers.consulCatalog=true"
+      - "--providers.consulCatalog.prefix=traefik"
+      - "--providers.consulCatalog.exposedByDefault=false"
+      - "--providers.consulCatalog.endpoint.address=${SERVER_INFRA_IP}:8500"

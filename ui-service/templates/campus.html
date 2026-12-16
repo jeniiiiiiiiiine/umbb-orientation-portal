@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte des Campus — UMBB</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <style>
+    .campus-page-intro{margin:1.5rem 0 1rem}.campus-map{height: min(68vh,680px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid #dbe4ef}
+    .campus-note{color:var(--muted);font-size:.88rem;margin-top:.8rem}.nav-campus-link{display:inline-flex;align-items:center;gap:.35rem}.nav-campus-link span:first-child{font-size:1.05rem}.nav-campus-label{font-weight:700}
+    @media(max-width:680px){.campus-map{min-height:360px}.nav-campus-label{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a href="index.html" class="brand-group"><img src="img/Logo-umbb.png" alt="Logo UMBB" class="brand-logo" width="70" height="50" /><div><div class="brand-text-title">Université M'Hamed Bougara</div><div class="brand-text-sub">Portail d'Orientation Virtuel • Boumerdès</div></div></a>
+    <nav class="nav-actions">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="faculties.html" class="nav-link">Facultés</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="campus.html" class="nav-link active nav-campus-link" aria-label="Carte des campus UMBB"><span aria-hidden="true"></span><span class="nav-campus-label">Campus</span></a>
+      <a href="index.html#catalogue" class="btn-nav-primary">Formations</a>
+    </nav>
+  </div></header>
+  <main class="main-container">
+    <div class="campus-page-intro"><h1 class="section-title">Carte interactive des campus UMBB</h1><p class="section-subtitle">Cliquez sur un marqueur pour voir la faculté, son adresse et accéder à sa fiche.</p></div>
+    <div class="map-wrapper-card"><div id="allCampusMap" class="campus-map" role="application" aria-label="Carte interactive des campus de l'UMBB"></div><p class="campus-note">Carte fournie par OpenStreetMap. Les positions sont celles enregistrées dans le catalogue du portail.</p></div>
+  </main>
+  <footer class="footer-bar"><div class="footer-inner"><span>© 2026 Université M'Hamed Bougara de Boumerdès (UMBB)</span><a href="index.html">Accueil</a></div></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/campus.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/chatbot.js"></script>
+</body></html>

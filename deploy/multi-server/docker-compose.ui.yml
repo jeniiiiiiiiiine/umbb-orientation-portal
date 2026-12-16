@@ -1,0 +1,9 @@
+services:
+  ui-service:
+    build: ../../ui-service
+    ports:
+      - "8080:80"
+    environment:
+      - CONSUL_HOST=${SERVER_INFRA_IP}
+      - CONSUL_PORT=8500
+      - SERVICE_ADVERTISE_HOST=${SERVER_UI_IP}

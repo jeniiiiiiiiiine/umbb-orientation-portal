@@ -1,0 +1,18 @@
+# SERVER 2 (${SERVER_AUTH_IP}): Authentication Microservice (JWT)
+services:
+  django-auth:
+    build: ../../django-auth
+    ports:
+      - "4001:4001"
+    environment:
+      - SHARED_JWT_SECRET=${SHARED_JWT_SECRET}
+      - ADMIN_USERNAME=${ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - CONSUL_HOST=${SERVER_INFRA_IP}
+      - CONSUL_PORT=8500
+      - SERVICE_ADVERTISE_HOST=${SERVER_AUTH_IP}
+      - SERVICE_PORT=4001
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py ensure_admin &&
+             gunicorn auth_project.wsgi:application --bind 0.0.0.0:4001 --workers 2"

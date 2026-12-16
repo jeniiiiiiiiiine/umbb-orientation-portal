@@ -1,0 +1,13 @@
+# SERVER 4 (${SERVER_WORKER_IP}): Asynchronous RabbitMQ Worker Microservice
+services:
+  django-worker:
+    build: ../../django-worker
+    ports:
+      - "4002:4002"
+    environment:
+      - RABBITMQ_HOST=${SERVER_INFRA_IP}
+      - CONSUL_HOST=${SERVER_INFRA_IP}
+      - CONSUL_PORT=8500
+      - SERVICE_ADVERTISE_HOST=${SERVER_WORKER_IP}
+      - SERVICE_PORT=4002
+    command: python worker.py

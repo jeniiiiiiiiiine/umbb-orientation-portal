@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Console Superuser UMBB — Administration</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <img src="img/Logo-umbb.png" alt="Logo UMBB" class="brand-logo" width="70" height="50" />
+        <div>
+          <div class="brand-text-title">Console Superuser UMBB</div>
+          <div class="brand-text-sub">Gestion CRUD Sécurisée (JWT RBAC)</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="faculties.html" class="nav-link">Facultés</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="index.html" class="btn-nav-outline">Retour</a>
+        <button type="button" id="logoutBtn" class="btn-nav-primary" style="display:none;">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Vue Authentification -->
+  <section id="loginSection" class="auth-wrapper">
+    <div class="auth-card">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--text); margin-bottom:0.35rem;">Authentification Superuser</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.35rem;">
+        Connectez-vous via <code>auth-service</code> (port 4001) pour obtenir un jeton JWT signé.
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="username">Identifiant</label>
+          <input type="text" id="username" class="form-control" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Mot de passe</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••••••" required />
+        </div>
+        <button type="submit" class="btn-submit-navy">Se connecter</button>
+      </form>
+
+      <div id="authError" class="alert-error"></div>
+    </div>
+  </section>
+
+  <!-- Vue Tableau de Bord CRUD -->
+  <main id="dashboardSection" class="main-container" style="display:none;">
+    <!-- Gestion des comptes administrateurs : visible uniquement pour le super administrateur -->
+    <section id="adminAccountsSection" class="admin-table-card" style="display:none; margin-bottom:1.25rem;">
+      <h3 style="margin-bottom:0.45rem; color:var(--navy);">+ Créer un compte administrateur</h3>
+      <p style="color:var(--muted); margin-bottom:1rem; font-size:0.9rem;">
+        Ajoutez un autre administrateur avec ses propres identifiants. Seul le super administrateur connecté peut créer ces comptes.
+      </p>
+      <form id="createAdminForm" class="admin-grid-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); align-items:end;">
+        <div class="form-group">
+          <label class="form-label" for="newAdminUsername">Nom d'utilisateur</label>
+          <input type="text" id="newAdminUsername" name="username" class="form-control" placeholder="ex. admin2" autocomplete="off" required minlength="3" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newAdminEmail">Adresse e-mail</label>
+          <input type="email" id="newAdminEmail" name="email" class="form-control" placeholder="admin2@umbb.dz" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newAdminPassword">Mot de passe</label>
+          <input type="password" id="newAdminPassword" name="password" class="form-control" placeholder="8 caractères minimum" autocomplete="new-password" required minlength="8" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmAdminPassword">Confirmer le mot de passe</label>
+          <input type="password" id="confirmAdminPassword" class="form-control" placeholder="Répéter le mot de passe" autocomplete="new-password" required minlength="8" />
+        </div>
+        <div class="form-group" style="grid-column:1/-1; margin-bottom:0;">
+          <button type="submit" class="btn-submit-navy" style="max-width:260px;">Créer le compte administrateur</button>
+          <p id="createAdminMessage" role="status" style="margin-top:0.7rem; font-size:0.9rem;"></p>
+        </div>
+      </form>
+    </section>
+    <div class="admin-grid-4">
+      <!-- 1. Ajouter une Faculté (sans champ campus) -->
+      <div class="admin-form-card">
+        <h3>+ Ajouter une Faculté</h3>
+        <form id="addFacultyForm">
+          <div class="form-group">
+            <input type="text" name="code" class="form-control" placeholder="Code (ex: FS, FHC)" required />
+          </div>
+          <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="Nom de la faculté" required />
+          </div>
+          <div class="form-group">
+            <input type="text" name="slogan" class="form-control" placeholder="Slogan / Domaines" />
+          </div>
+          <div class="form-group">
+            <input type="text" name="address" class="form-control" placeholder="Adresse / Localisation" />
+          </div>
+          <div class="form-group form-row-2">
+            <input type="number" step="any" name="latitude" class="form-control" value="36.7575" required />
+            <input type="number" step="any" name="longitude" class="form-control" value="3.4712" required />
+          </div>
+          <div class="form-group">
+            <input type="text" name="image_url" class="form-control" placeholder="URL Image (optionnel)" />
+          </div>
+          <div class="form-group">
+            <textarea name="description" class="form-control" rows="2" placeholder="Description de la faculté"></textarea>
+          </div>
+          <button type="submit" class="btn-submit-navy">Créer Faculté</button>
+        </form>
+      </div>
+
+      <!-- 2. Ajouter un Département -->
+      <div class="admin-form-card">
+        <h3>+ Ajouter un Département</h3>
+        <form id="addDepartmentForm">
+          <div class="form-group">
+            <select name="faculty" id="deptFacultySelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="Nom du département" required />
+          </div>
+          <div class="form-group">
+            <input type="text" name="slogan" class="form-control" placeholder="Slogan / Spécialisation" />
+          </div>
+          <button type="submit" class="btn-submit-navy">Créer Département</button>
+        </form>
+      </div>
+
+      <!-- 3. Ajouter une Spécialité -->
+      <div class="admin-form-card">
+        <h3>+ Ajouter une Spécialité</h3>
+        <form id="addSpecialtyForm">
+          <div class="form-group">
+            <select name="department" id="specDeptSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="Intitulé de la spécialité" required />
+          </div>
+          <div class="form-group form-row-2">
+            <select name="level" class="form-control">
+              <option value="Licence">Licence</option>
+              <option value="Master">Master</option>
+              <option value="Ingénieur">Ingénieur</option>
+            </select>
+            <input type="text" name="duration" class="form-control" value="3 ans" placeholder="Durée" />
+          </div>
+          <div class="form-group">
+            <textarea name="objectives" class="form-control" rows="2" placeholder="Objectifs de la formation"></textarea>
+          </div>
+          <button type="submit" class="btn-submit-navy">Créer Spécialité</button>
+        </form>
+      </div>
+
+      <!-- 4. Ajouter un Module -->
+      <div class="admin-form-card">
+        <h3>+ Ajouter un Module</h3>
+        <form id="addModuleForm">
+          <div class="form-group">
+            <select name="specialty" id="modSpecSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group form-row-2">
+            <input type="text" name="code" class="form-control" placeholder="Code (INF301)" />
+            <input type="text" name="semester" class="form-control" value="S1" placeholder="Semestre" />
+          </div>
+          <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="Intitulé du module" required />
+          </div>
+          <div class="form-group form-row-2">
+            <input type="number" name="coefficient" class="form-control" value="3" min="1" placeholder="Coeff." />
+            <input type="number" name="credits" class="form-control" value="6" min="1" placeholder="Crédits" />
+          </div>
+          <button type="submit" class="btn-submit-navy">Créer Module</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tables de gestion -->
+    <div class="admin-table-card">
+      <h3 style="margin-bottom:0.85rem; color:var(--navy);">Facultés Enregistrées (<span id="countFac">0</span>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Coordonnées GPS</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="facultiesTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-table-card">
+      <h3 style="margin-bottom:0.85rem; color:var(--navy);">Départements (<span id="countDept">0</span>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Département</th>
+            <th>Faculté</th>
+            <th>Slogan</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="departmentsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-table-card">
+      <h3 style="margin-bottom:0.85rem; color:var(--navy);">Spécialités (<span id="countSpec">0</span>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Spécialité</th>
+            <th>Niveau / Durée</th>
+            <th>Département</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="specialtiesTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-table-card">
+      <h3 style="margin-bottom:0.85rem; color:var(--navy);">Modules (<span id="countMod">0</span>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Module</th>
+            <th>Spécialité</th>
+            <th>Semestre / Coeff. / Crédits</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="modulesTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal de modification (PATCH) -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 id="editModalTitle" style="font-size:1.25rem; color:var(--navy);">Modifier l'élément</h3>
+        <button type="button" id="closeEditModalBtn" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <form id="editItemForm">
+        <div id="editFormFields"></div>
+        <div style="display:flex; gap:0.65rem; margin-top:1rem;">
+          <button type="submit" class="btn-submit-navy">Enregistrer les modifications</button>
+          <button type="button" id="cancelEditModalBtn" class="btn-nav-outline">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js?v=20261212-admin-accounts"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

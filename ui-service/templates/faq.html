@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Portail d'Orientation UMBB</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-group">
+        <img src="img/Logo-umbb.png" alt="Logo UMBB" class="brand-logo" width="70" height="50" />
+        <div><div class="brand-text-title">Université M'Hamed Bougara</div><div class="brand-text-sub">Portail d'Orientation Virtuel • Boumerdès</div></div>
+      </a>
+      <nav class="nav-actions">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="faculties.html" class="nav-link">Facultés</a>
+        <a href="campus.html" class="nav-link nav-campus-link" aria-label="Carte des campus UMBB" title="Carte des campus UMBB"><span aria-hidden="true"></span><span class="nav-campus-label">Campus</span></a>
+        <a href="faq.html" class="nav-link active">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container faq-main">
+    <section class="faq-hero">
+      <span class="faq-kicker">CENTRE D'AIDE · UMBB</span>
+      <h1>Foire Aux Questions</h1>
+      <p>Retrouvez rapidement les réponses aux questions fréquentes sur le portail d’orientation, les formations et l’assistant virtuel.</p>
+      <input id="faqSearch" class="search-input-box faq-search" type="search" placeholder="Rechercher une question (ex. spécialité, module, inscription…)" />
+    </section>
+    <div class="faq-layout">
+      <aside class="faq-categories" id="faqCategories" aria-label="Catégories FAQ"></aside>
+      <section class="faq-content">
+        <div class="section-header-row">
+          <div><h2 class="section-title" id="faqSectionTitle">Toutes les questions</h2><p class="section-subtitle" id="faqCount"></p></div>
+        </div>
+        <div id="faqList" class="faq-list"></div>
+        <div id="faqEmpty" class="faq-empty" hidden>Aucune question trouvée. Essayez un autre mot-clé ou contactez le service concerné.</div>
+      </section>
+    </div>
+    <section class="faq-contact">
+      <div><h2>Vous n'avez pas trouvé votre réponse ?</h2><p>Posez votre question à l'assistant virtuel en cliquant sur le bouton de discussion.</p></div>
+      <button type="button" class="btn-nav-primary" id="faqOpenChat">Ouvrir le chatbot 💬</button>
+    </section>
+  </main>
+  <footer class="footer-bar"><div class="footer-inner"><span>© 2026 Université M'Hamed Bougara de Boumerdès (UMBB)</span><a href="index.html">Accueil</a></div></footer>
+  <script src="js/faq.js?v=20261212-2"></script>
+  <script src="js/faq-page.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

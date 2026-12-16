@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Université M'Hamed Bougara — Portail d'Orientation Virtuel • Boumerdès</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+  <!-- Barre de navigation supérieure -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-group">
+        <img src="img/Logo-umbb.png" alt="Logo UMBB" class="brand-logo" width="70" height="50" />
+        <div>
+          <div class="brand-text-title">Université M'Hamed Bougara</div>
+          <div class="brand-text-sub">Portail d'Orientation Virtuel • Boumerdès</div>
+        </div>
+      </a>
+
+      <nav class="nav-actions">
+        <a href="faculties.html" class="nav-link">Facultés</a>
+        <a href="campus.html" class="nav-link nav-campus-link" aria-label="Carte des campus UMBB" title="Carte des campus UMBB"><span aria-hidden="true"></span><span class="nav-campus-label">Campus</span></a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <button type="button" id="openAssistantBtn" class="btn-nav-primary">Assistant Orientation</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bannière Principale -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>Construisez votre parcours académique à l'UMBB</h1>
+        <p>Explorez les facultés, départements, spécialités LMD &amp; Ingénieur, coefficients des modules et localisez chaque campus à Boumerdès.</p>
+        <div class="hero-buttons">
+          <a href="#catalogue" class="btn-hero-blue">Découvrir les Formations</a>
+          <button type="button" id="heroFindTrackBtn" class="btn-hero-white">Trouver ma Filière</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu Principal -->
+  <main class="main-container">
+    <!-- Catalogue des Facultés -->
+    <section id="catalogue">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Catalogue des Facultés &amp; Formations</h2>
+          <p class="section-subtitle">Sélectionnez une faculté pour consulter ses départements, spécialités et modules avec coefficients.</p>
+        </div>
+        <input
+          type="text"
+          id="homeSearchInput"
+          class="search-input-box"
+          placeholder="Rechercher une filière, un module.."
+        />
+      </div>
+
+      <!-- Résultats de recherche instantanée -->
+      <div id="homeSearchResults" style="display:none; margin-bottom:2rem;"></div>
+
+      <!-- Grille des facultés -->
+      <div id="homeFacultiesGrid" class="faculties-grid">
+        <p>Chargement du catalogue des facultés UMBB...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Assistant d'Orientation -->
+  <div id="assistantModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 style="font-size:1.3rem; color:var(--navy);">Assistant d'Orientation UMBB</h3>
+        <button type="button" id="closeAssistantBtn" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:1rem;">
+        Indiquez votre domaine d'intérêt ou votre série du Baccalauréat pour identifier les facultés et spécialités correspondantes :
+      </p>
+      <div class="form-group">
+        <label class="form-label">Domaine / Filière souhaitée</label>
+        <select id="assistantDomainSelect" class="form-control">
+          <option value="informatique">Informatique, Mathématiques &amp; Sciences</option>
+          <option value="hydrocarbures">Hydrocarbures, Chimie &amp; Automatique</option>
+          <option value="technologie">Génie Mécanique, Génie Civil &amp; Technologie</option>
+          <option value="electrique">Génie Électrique &amp; Électronique (IGEE)</option>
+          <option value="economie">Sciences Économiques, Gestion &amp; Finance</option>
+          <option value="droit">Droit &amp; Sciences Politiques</option>
+        </select>
+      </div>
+      <button type="button" id="runAssistantBtn" class="btn-submit-navy" style="margin-bottom:1rem;">
+        Afficher les formations recommandées
+      </button>
+      <div id="assistantOutput"></div>
+    </div>
+  </div>
+
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <span>© 2026 Université M'Hamed Bougara de Boumerdès (UMBB) — Portail d'Orientation Virtuel</span>
+      <div>
+        <a href="faculties.html">Facultés</a> ·
+        <a href="http://127.0.0.1:4000/api/docs/" target="_blank" rel="noopener">API Swagger</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
